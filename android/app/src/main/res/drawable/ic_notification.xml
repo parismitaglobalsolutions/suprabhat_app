@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Notification small-icon. Android system notifications require a white,
+  transparent-background icon — full-colour launcher icons render as a
+  blank grey square in the status bar.
+
+  Shape: stylised sunrise (semicircle "sun" + horizon line + a few rays).
+  Drawn at 24x24 viewport with pure white fill so Android can tint it
+  with the brand colour via FCM meta-data + AndroidNotificationDetails.color.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Sun (top half-circle rising above horizon) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,7 A5,5 0 0 1 17,12 L7,12 A5,5 0 0 1 12,7 Z" />
+    <!-- Horizon line -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M3,14 L21,14 L21,15.5 L3,15.5 Z" />
+    <!-- Ray: top -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M11.25,2 L12.75,2 L12.75,5 L11.25,5 Z" />
+    <!-- Ray: top-left -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M4.93,4.16 L5.99,3.1 L8.11,5.22 L7.05,6.28 Z" />
+    <!-- Ray: top-right -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18.01,3.1 L19.07,4.16 L16.95,6.28 L15.89,5.22 Z" />
+    <!-- Ray: left -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M1.5,11.25 L4.5,11.25 L4.5,12.75 L1.5,12.75 Z" />
+    <!-- Ray: right -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M19.5,11.25 L22.5,11.25 L22.5,12.75 L19.5,12.75 Z" />
+    <!-- Bottom horizon dashes -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M5,17.5 L9,17.5 L9,18.5 L5,18.5 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10.5,17.5 L13.5,17.5 L13.5,18.5 L10.5,18.5 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M15,17.5 L19,17.5 L19,18.5 L15,18.5 Z" />
+</vector>

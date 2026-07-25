@@ -1,0 +1,806 @@
+Performing hot restart...
+Syncing files to device 23076RN4BI...
+D/UserSceneDetector(14787): invoke error.
+E/FileUtils(14787): err write to mi_exception_log
+Restarted application in 5,057ms.
+I/Ads     (14787): JS: type=omidMeasurementBelow&time=2026-06-16T14%3A46%3A20.503Z&message=Geometry%20change%20event%20occurred&event=%7B%22adSessionId%22%3A%22d7e36a40-e0fe-4966-98de-a3e176aef59f%22%2C%22timestamp%22%3A1781621180503%2C%22type%22%3A%22geometryChange%22%2C%22data%22%3A%7B%22viewport%22%3A%7B%22width%22%3A392.7272644042969%2C%22height%22%3A894.5454711914062%7D%2C%22adView%22%3A%7B%22percentageInView%22%3A0%2C%22pixelsInView%22%3A0%2C%22reasons%22%3A%5B%22notFound%22%5D%2C%22geometry%22%3A%7B%22width%22%3A320%2C%22height%22%3A49.818180084228516%2C%22x%22%3A0%2C%22y%22%3A0%2C%22pixels%22%3A15941.817626953125%7D%2C%22onScreenGeometry%22%3A%7B%22width%22%3A0%2C%22height%22%3A0%2C%22x%22%3A0%2C%22y%22%3A0%2C%22pixels%22%3A0%2C%22obstructions%22%3A%5B%5D%2C%22friendlyObstructions%22%3A%5B%5D%7D%7D%2C%22declaredFriendlyObstructions%22%3A0%7D%7D (https://pagead2.googlesyndication.com/omsdk/releases/live/omid_test_verification_bin.js:6)
+I/chromium(14787): [INFO:CONSOLE:6] "type=omidMeasurementBelow&time=2026-06-16T14%3A46%3A20.503Z&message=Geometry%20change%20event%20occurred&event=%7B%22adSessionId%22%3A%22d7e36a40-e0fe-4966-98de-a3e176aef59f%22%2C%22timestamp%22%3A1781621180503%2C%22type%22%3A%22geometryChange%22%2C%22data%22%3A%7B%22viewport%22%3A%7B%22width%22%3A392.7272644042969%2C%22height%22%3A894.5454711914062%7D%2C%22adView%22%3A%7B%22percentageInView%22%3A0%2C%22pixelsInView%22%3A0%2C%22reasons%22%3A%5B%22notFound%22%5D%2C%22geometry%22%3A%7B%22width%22%3A320%2C%22height%22%3A49.818180084228516%2C%22x%22%3A0%2C%22y%22%3A0%2C%22pixels%22%3A15941.817626953125%7D%2C%22onScreenGeometry%22%3A%7B%22width%22%3A0%2C%22height%22%3A0%2C%22x%22%3A0%2C%22y%22%3A0%2C%22pixels%22%3A0%2C%22obstructions%22%3A%5B%5D%2C%22friendlyObstructions%22%3A%5B%5D%7D%7D%2C%22declaredFriendlyObstructions%22%3A0%7D%7D", source: https://pagead2.googlesyndication.com/omsdk/releases/live/omid_test_verification_bin.js (6)
+I/flutter (14787): 📊 event: app_opened
+I/flutter (14787): 🔑 key: language = en
+I/flutter (14787): 🖥 screen: home
+I/DynamiteModule(14787): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:261710500
+I/DynamiteModule(14787): Selected remote version of com.google.android.gms.ads.dynamite, version >= 261710500
+V/DynamiteModule(14787): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+I/Ads     (14787): Use RequestConfiguration.Builder().setTestDeviceIds(Arrays.asList("0CF5987F044F7A840E0D1377A54E4166")) to get test ads on this device.
+D/AudioManager(14787): getMode: mode=0, callApp=com.parismitaglobalsolutions.suprabhat_app
+W/ServiceBindIntentUtils(14787): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.CACHE
+I/AudioManager(14787): In isSpeakerphoneOn() calling application: com.parismitaglobalsolutions.suprabhat_app
+W/ServiceBindIntentUtils(14787): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.START
+I/Ads     (14787): JS: type=omidSessionFinished&time=2026-06-16T14%3A46%3A23.743Z&message=Session%20finished&event=%7B%22adSessionId%22%3A%22d7e36a40-e0fe-4966-98de-a3e176aef59f%22%2C%22timestamp%22%3A1781621183743%2C%22type%22%3A%22sessionFinish%22%7D (https://pagead2.googlesyndication.com/omsdk/releases/live/omid_test_verification_bin.js:6)
+I/chromium(14787): [INFO:CONSOLE:6] "type=omidSessionFinished&time=2026-06-16T14%3A46%3A23.743Z&message=Session%20finished&event=%7B%22adSessionId%22%3A%22d7e36a40-e0fe-4966-98de-a3e176aef59f%22%2C%22timestamp%22%3A1781621183743%2C%22type%22%3A%22sessionFinish%22%7D", source: https://pagead2.googlesyndication.com/omsdk/releases/live/omid_test_verification_bin.js (6)
+I/DynamiteModule(14787): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:261710500
+I/DynamiteModule(14787): Selected remote version of com.google.android.gms.ads.dynamite, version >= 261710500
+V/DynamiteModule(14787): Dynamite loader version >= 2, using loadModule2NoCrashUtils
+I/Ads     (14787): Use RequestConfiguration.Builder().setTestDeviceIds(Arrays.asList("0CF5987F044F7A840E0D1377A54E4166")) to get test ads on this device.
+D/AudioManager(14787): getMode: mode=0, callApp=com.parismitaglobalsolutions.suprabhat_app
+I/AudioManager(14787): In isSpeakerphoneOn() calling application: com.parismitaglobalsolutions.suprabhat_app
+W/Ads     (14787): Not retrying to fetch app settings
+I/DynamiteModule(14787): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:261710500
+I/DynamiteModule(14787): Selected remote version of com.google.android.gms.ads.dynamite, version >= 261710500
+I/PlatformViewsController(14787): Hosting view in view hierarchy for platform view: 0
+I/PlatformViewsController(14787): PlatformView is using SurfaceProducer backend
+W/libc    (14787): Access denied finding property "vendor.display.enable_optimal_refresh_rate"
+W/s.suprabhat_app(14787): type=1400 audit(0.0:1002): avc:  denied  { read } for  name="u:object_r:vendor_display_prop:s0" dev="tmpfs" ino=451 scontext=u:r:untrusted_app:s0:c48,c257,c512,c768 tcontext=u:object_r:vendor_display_prop:s0 tclass=file permissive=0 app=com.parismitaglobalsolutions.suprabhat_app
+W/libc    (14787): Access denied finding property "vendor.gpp.create_frc_extension"
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+W/s.suprabhat_app(14787): type=1400 audit(0.0:1003): avc:  denied  { read } for  name="u:object_r:vendor_display_prop:s0" dev="tmpfs" ino=451 scontext=u:r:untrusted_app:s0:c48,c257,c512,c768 tcontext=u:object_r:vendor_display_prop:s0 tclass=file permissive=0 app=com.parismitaglobalsolutions.suprabhat_app
+W/libc    (14787): Access denied finding property "vendor.gpp.create_frc_extension"
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+I/DynamiteModule(14787): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:261710500
+I/DynamiteModule(14787): Selected remote version of com.google.android.gms.ads.dynamite, version >= 261710500
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be seen. If the content is legitimately bigger than the available space, consider clipping it with a ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex, like a ListView.
+
+The specific RenderFlex in question is: RenderFlex#e8db2 relayoutBoundary=up7 OVERFLOWING
+...  parentData: <none> (can use size)
+...  constraints: BoxConstraints(0.0<=w<=Infinity, h=32.0)
+...  size: Size(26.0, 32.0)
+...  direction: vertical
+...  mainAxisAlignment: start
+...  mainAxisSize: min
+...  crossAxisAlignment: center
+...  verticalDirection: down
+...  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+====================================================================================================
+
+======== Exception caught by gesture ===============================================================
+The following _TypeError was thrown while handling a gesture:
+type 'StickerElement' is not a subtype of type 'TextElement' of 'value'
+
+When the exception was thrown, this was the stack:
+#0      List.add (dart:core-patch/growable_array.dart:285:14)
+#1      _EditorScreenState._addSticker.<anonymous closure> (package:suprabhat_app/screens/editor_screen.dart:166:17)
+#2      State.setState (package:flutter/src/widgets/framework.dart:1199:30)
+#3      _EditorScreenState._addSticker (package:suprabhat_app/screens/editor_screen.dart:165:5)
+#4      _StickerPanelState.build.<anonymous closure>.<anonymous closure> (package:suprabhat_app/widgets/panels/sticker_panel.dart:58:52)
+#5      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:345:24)
+#6      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758:11)
+#7      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383:5)
+#8      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353:7)
+#9      GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173:27)
+#10     GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:532:20)
+#11     GestureBinding.dispatchEvent (package:flutter/src/gestures/binding.dart:498:22)
+#12     RendererBinding.dispatchEvent (package:flutter/src/rendering/binding.dart:473:11)
+#13     GestureBinding._handlePointerEventImmediately (package:flutter/src/gestures/binding.dart:437:7)
+#14     GestureBinding.handlePointerEvent (package:flutter/src/gestures/binding.dart:394:5)
+#15     GestureBinding._flushPointerEventQueue (package:flutter/src/gestures/binding.dart:341:7)
+#16     GestureBinding._handlePointerDataPacket (package:flutter/src/gestures/binding.dart:308:9)
+#17     _invoke1 (dart:ui/hooks.dart:372:13)
+#18     PlatformDispatcher._dispatchPointerDataPacket (dart:ui/platform_dispatcher.dart:467:7)
+#19     _dispatchPointerDataPacket (dart:ui/hooks.dart:307:31)
+Handler: "onTap"
+Recognizer: TapGestureRecognizer#79594
+  debugOwner: GestureDetector
+  state: ready
+  won arena
+  finalPosition: Offset(131.5, 670.8)
+  finalLocalPosition: Offset(28.3, 26.5)
+  button: 1
+  sent tap down
+====================================================================================================
+
+======== Exception caught by gesture ===============================================================
+The following _TypeError was thrown while handling a gesture:
+type 'StickerElement' is not a subtype of type 'TextElement' of 'value'
+
+When the exception was thrown, this was the stack:
+#0      List.add (dart:core-patch/growable_array.dart:285:14)
+#1      _EditorScreenState._addSticker.<anonymous closure> (package:suprabhat_app/screens/editor_screen.dart:166:17)
+#2      State.setState (package:flutter/src/widgets/framework.dart:1199:30)
+#3      _EditorScreenState._addSticker (package:suprabhat_app/screens/editor_screen.dart:165:5)
+#4      _StickerPanelState.build.<anonymous closure>.<anonymous closure> (package:suprabhat_app/widgets/panels/sticker_panel.dart:58:52)
+#5      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:345:24)
+#6      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758:11)
+#7      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383:5)
+#8      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353:7)
+#9      GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173:27)
+#10     GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:532:20)
+#11     GestureBinding.dispatchEvent (package:flutter/src/gestures/binding.dart:498:22)
+#12     RendererBinding.dispatchEvent (package:flutter/src/rendering/binding.dart:473:11)
+#13     GestureBinding._handlePointerEventImmediately (package:flutter/src/gestures/binding.dart:437:7)
+#14     GestureBinding.handlePointerEvent (package:flutter/src/gestures/binding.dart:394:5)
+#15     GestureBinding._flushPointerEventQueue (package:flutter/src/gestures/binding.dart:341:7)
+#16     GestureBinding._handlePointerDataPacket (package:flutter/src/gestures/binding.dart:308:9)
+#17     _invoke1 (dart:ui/hooks.dart:372:13)
+#18     PlatformDispatcher._dispatchPointerDataPacket (dart:ui/platform_dispatcher.dart:467:7)
+#19     _dispatchPointerDataPacket (dart:ui/hooks.dart:307:31)
+Handler: "onTap"
+Recognizer: TapGestureRecognizer#79594
+  debugOwner: GestureDetector
+  state: ready
+  won arena
+  finalPosition: Offset(131.5, 670.8)
+  finalLocalPosition: Offset(28.3, 26.5)
+  button: 1
+  sent tap down
+====================================================================================================
+
+======== Exception caught by gesture ===============================================================
+The following _TypeError was thrown while handling a gesture:
+type 'StickerElement' is not a subtype of type 'TextElement' of 'value'
+
+When the exception was thrown, this was the stack:
+#0      List.add (dart:core-patch/growable_array.dart:285:14)
+#1      _EditorScreenState._addSticker.<anonymous closure> (package:suprabhat_app/screens/editor_screen.dart:166:17)
+#2      State.setState (package:flutter/src/widgets/framework.dart:1199:30)
+#3      _EditorScreenState._addSticker (package:suprabhat_app/screens/editor_screen.dart:165:5)
+#4      _StickerPanelState.build.<anonymous closure>.<anonymous closure> (package:suprabhat_app/widgets/panels/sticker_panel.dart:58:52)
+#5      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:345:24)
+#6      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758:11)
+#7      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383:5)
+#8      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353:7)
+#9      GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173:27)
+#10     GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:532:20)
+#11     GestureBinding.dispatchEvent (package:flutter/src/gestures/binding.dart:498:22)
+#12     RendererBinding.dispatchEvent (package:flutter/src/rendering/binding.dart:473:11)
+#13     GestureBinding._handlePointerEventImmediately (package:flutter/src/gestures/binding.dart:437:7)
+#14     GestureBinding.handlePointerEvent (package:flutter/src/gestures/binding.dart:394:5)
+#15     GestureBinding._flushPointerEventQueue (package:flutter/src/gestures/binding.dart:341:7)
+#16     GestureBinding._handlePointerDataPacket (package:flutter/src/gestures/binding.dart:308:9)
+#17     _invoke1 (dart:ui/hooks.dart:372:13)
+#18     PlatformDispatcher._dispatchPointerDataPacket (dart:ui/platform_dispatcher.dart:467:7)
+#19     _dispatchPointerDataPacket (dart:ui/hooks.dart:307:31)
+Handler: "onTap"
+Recognizer: TapGestureRecognizer#72bfc
+  debugOwner: GestureDetector
+  state: ready
+  won arena
+  finalPosition: Offset(187.8, 670.8)
+  finalLocalPosition: Offset(37.1, 26.5)
+  button: 1
+  sent tap down
+====================================================================================================
+
+======== Exception caught by gesture ===============================================================
+The following _TypeError was thrown while handling a gesture:
+type 'StickerElement' is not a subtype of type 'TextElement' of 'value'
+
+When the exception was thrown, this was the stack:
+#0      List.add (dart:core-patch/growable_array.dart:285:14)
+#1      _EditorScreenState._addSticker.<anonymous closure> (package:suprabhat_app/screens/editor_screen.dart:166:17)
+#2      State.setState (package:flutter/src/widgets/framework.dart:1199:30)
+#3      _EditorScreenState._addSticker (package:suprabhat_app/screens/editor_screen.dart:165:5)
+#4      _StickerPanelState.build.<anonymous closure>.<anonymous closure> (package:suprabhat_app/widgets/panels/sticker_panel.dart:58:52)
+#5      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:345:24)
+#6      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758:11)
+#7      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383:5)
+#8      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353:7)
+#9      GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173:27)
+#10     GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:532:20)
+#11     GestureBinding.dispatchEvent (package:flutter/src/gestures/binding.dart:498:22)
+#12     RendererBinding.dispatchEvent (package:flutter/src/rendering/binding.dart:473:11)
+#13     GestureBinding._handlePointerEventImmediately (package:flutter/src/gestures/binding.dart:437:7)
+#14     GestureBinding.handlePointerEvent (package:flutter/src/gestures/binding.dart:394:5)
+#15     GestureBinding._flushPointerEventQueue (package:flutter/src/gestures/binding.dart:341:7)
+#16     GestureBinding._handlePointerDataPacket (package:flutter/src/gestures/binding.dart:308:9)
+#17     _invoke1 (dart:ui/hooks.dart:372:13)
+#18     PlatformDispatcher._dispatchPointerDataPacket (dart:ui/platform_dispatcher.dart:467:7)
+#19     _dispatchPointerDataPacket (dart:ui/hooks.dart:307:31)
+Handler: "onTap"
+Recognizer: TapGestureRecognizer#72bfc
+  debugOwner: GestureDetector
+  state: ready
+  won arena
+  finalPosition: Offset(187.8, 670.8)
+  finalLocalPosition: Offset(37.1, 26.5)
+  button: 1
+  sent tap down
+====================================================================================================
+
+======== Exception caught by gesture ===============================================================
+The following _TypeError was thrown while handling a gesture:
+type 'StickerElement' is not a subtype of type 'TextElement' of 'value'
+
+When the exception was thrown, this was the stack:
+#0      List.add (dart:core-patch/growable_array.dart:285:14)
+#1      _EditorScreenState._addSticker.<anonymous closure> (package:suprabhat_app/screens/editor_screen.dart:166:17)
+#2      State.setState (package:flutter/src/widgets/framework.dart:1199:30)
+#3      _EditorScreenState._addSticker (package:suprabhat_app/screens/editor_screen.dart:165:5)
+#4      _StickerPanelState.build.<anonymous closure>.<anonymous closure> (package:suprabhat_app/widgets/panels/sticker_panel.dart:58:52)
+#5      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:345:24)
+#6      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758:11)
+#7      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383:5)
+#8      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353:7)
+#9      GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173:27)
+#10     GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:532:20)
+#11     GestureBinding.dispatchEvent (package:flutter/src/gestures/binding.dart:498:22)
+#12     RendererBinding.dispatchEvent (package:flutter/src/rendering/binding.dart:473:11)
+#13     GestureBinding._handlePointerEventImmediately (package:flutter/src/gestures/binding.dart:437:7)
+#14     GestureBinding.handlePointerEvent (package:flutter/src/gestures/binding.dart:394:5)
+#15     GestureBinding._flushPointerEventQueue (package:flutter/src/gestures/binding.dart:341:7)
+#16     GestureBinding._handlePointerDataPacket (package:flutter/src/gestures/binding.dart:308:9)
+#17     _invoke1 (dart:ui/hooks.dart:372:13)
+#18     PlatformDispatcher._dispatchPointerDataPacket (dart:ui/platform_dispatcher.dart:467:7)
+#19     _dispatchPointerDataPacket (dart:ui/hooks.dart:307:31)
+Handler: "onTap"
+Recognizer: TapGestureRecognizer#82a1a
+  debugOwner: GestureDetector
+  state: ready
+  won arena
+  finalPosition: Offset(221.4, 664.7)
+  finalLocalPosition: Offset(23.0, 20.4)
+  button: 1
+  sent tap down
+====================================================================================================
+
+======== Exception caught by gesture ===============================================================
+The following _TypeError was thrown while handling a gesture:
+type 'StickerElement' is not a subtype of type 'TextElement' of 'value'
+
+When the exception was thrown, this was the stack:
+#0      List.add (dart:core-patch/growable_array.dart:285:14)
+#1      _EditorScreenState._addSticker.<anonymous closure> (package:suprabhat_app/screens/editor_screen.dart:166:17)
+#2      State.setState (package:flutter/src/widgets/framework.dart:1199:30)
+#3      _EditorScreenState._addSticker (package:suprabhat_app/screens/editor_screen.dart:165:5)
+#4      _StickerPanelState.build.<anonymous closure>.<anonymous closure> (package:suprabhat_app/widgets/panels/sticker_panel.dart:58:52)
+#5      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:345:24)
+#6      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758:11)
+#7      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383:5)
+#8      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353:7)
+#9      GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173:27)
+#10     GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:532:20)
+#11     GestureBinding.dispatchEvent (package:flutter/src/gestures/binding.dart:498:22)
+#12     RendererBinding.dispatchEvent (package:flutter/src/rendering/binding.dart:473:11)
+#13     GestureBinding._handlePointerEventImmediately (package:flutter/src/gestures/binding.dart:437:7)
+#14     GestureBinding.handlePointerEvent (package:flutter/src/gestures/binding.dart:394:5)
+#15     GestureBinding._flushPointerEventQueue (package:flutter/src/gestures/binding.dart:341:7)
+#16     GestureBinding._handlePointerDataPacket (package:flutter/src/gestures/binding.dart:308:9)
+#17     _invoke1 (dart:ui/hooks.dart:372:13)
+#18     PlatformDispatcher._dispatchPointerDataPacket (dart:ui/platform_dispatcher.dart:467:7)
+#19     _dispatchPointerDataPacket (dart:ui/hooks.dart:307:31)
+Handler: "onTap"
+Recognizer: TapGestureRecognizer#82a1a
+  debugOwner: GestureDetector
+  state: ready
+  won arena
+  finalPosition: Offset(221.4, 664.7)
+  finalLocalPosition: Offset(23.0, 20.4)
+  button: 1
+  sent tap down
+====================================================================================================
+
+======== Exception caught by rendering library =====================================================
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 3.0 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column Column:file:///C:/Users/gupta/OneDrive/Documents/suprabhat_app/lib/widgets/panels/frame_panel.dart:107:16
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1278546, downTime=1278546, phoneEventTime=20:16:41.615 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1278596, downTime=1278546, phoneEventTime=20:16:41.665 } moveCount:0
+I/flutter (14787): 📊 event: create_greeting_tapped
+I/flutter (14787): 🖥 screen: image_source
+W/WindowOnBackDispatcher(14787): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher(14787): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1281963, downTime=1281963, phoneEventTime=20:16:45.032 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1282032, downTime=1281963, phoneEventTime=20:16:45.101 } moveCount:0
+I/flutter (14787): 📊 event: background_chosen {source: asset}
+I/flutter (14787): 🖥 screen: editor
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1287656, downTime=1287656, phoneEventTime=20:16:50.725 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1287679, downTime=1287656, phoneEventTime=20:16:50.748 } moveCount:1
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1288417, downTime=1288417, phoneEventTime=20:16:51.486 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1288480, downTime=1288417, phoneEventTime=20:16:51.549 } moveCount:0
+I/HandWritingStubImpl(14787): getCurrentKeyboardType: 1
+I/ImeTracker(14787): com.parismitaglobalsolutions.suprabhat_app:167d7ba1: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InputMethodManager(14787): showSoftInput() view=io.flutter.embedding.android.FlutterView{3368022 VFE...... .F...... 0,0-1080,2460 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker(14787): com.parismitaglobalsolutions.suprabhat_app:f00275bf: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InputMethodManager(14787): showSoftInput() view=io.flutter.embedding.android.FlutterView{3368022 VFE...... .F...... 0,0-1080,2460 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure(14787): Flattened final assist data: 548 bytes, containing 1 windows, 3 views
+D/InputConnectionAdaptor(14787): The input method toggled cursor monitoring on
+D/InsetsController(14787): show(ime(), fromIme=true)
+D/ViewRootImplStubImpl(14787): requestedTypes: 8
+D/InsetsController(14787): show(ime(), fromIme=true)
+I/ImeTracker(14787): com.parismitaglobalsolutions.suprabhat_app:f00275bf: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/ViewRootImplStubImpl(14787): onAnimationStart
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.0
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.021081457
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.0756539
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.14904775
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.23122661
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.31547904
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.39749756
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.47464818
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.5454738
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.6093284
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.66608834
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.7159802
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.7594347
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.7969949
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.8292523
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.8568041
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.88022566
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9000534
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.91677743
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9308386
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9426264
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.95248294
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9607052
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.96754974
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9732364
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be seen. If the content is legitimately bigger than the available space, consider clipping it with a ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex, like a ListView.
+
+The specific RenderFlex in question is: RenderFlex#7ed74 relayoutBoundary=up8 OVERFLOWING
+...  parentData: offset=Offset(0.0, 0.0) (can use size)
+...  constraints: BoxConstraints(0.0<=w<=Infinity, h=72.0)
+...  size: Size(58.0, 72.0)
+...  direction: vertical
+...  mainAxisAlignment: start
+...  mainAxisSize: max
+...  crossAxisAlignment: center
+...  verticalDirection: down
+...  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+====================================================================================================
+
+======== Exception caught by rendering library =====================================================
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 3.0 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column Column:file:///C:/Users/gupta/OneDrive/Documents/suprabhat_app/lib/widgets/panels/frame_panel.dart:107:16
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.97795284
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9818582
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9850871
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.98775303
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9899515
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9917623
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9932521
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9944766
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9954821
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.99630696
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9969831
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.99753696
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.99799025
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.998361
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.998664
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1290914, downTime=1290914, phoneEventTime=20:16:53.983 } moveCount:0
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 1.0
+D/ViewRootImplStubImpl(14787): onAnimationEnd,canceled: false
+D/InsetsController(14787): cancelAnimation of types: 8, animType: 0, host: com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity invokeCallback=false reason=android.view.InsetsController.notifyFinished:1793 android.view.InsetsAnimationControlImpl.applyChangeInsets:310 android.view.InsetsController.lambda$new$3:870 android.view.InsetsController.$r8$lambda$meqKUiuVHZJFS86fhQQzBBmdABw:0 android.view.InsetsController$$ExternalSyntheticLambda11.run:0 android.view.Choreographer$CallbackRecord.run:1747 android.view.Choreographer$CallbackRecord.run:1756 android.view.Choreographer.doCallbacks:1270 android.view.Choreographer.doFrame:1160 android.view.Choreographer$FrameDisplayEventReceiver.run:1710
+I/ImeTracker(14787): com.parismitaglobalsolutions.suprabhat_app:167d7ba1: onShown
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1290968, downTime=1290914, phoneEventTime=20:16:54.037 } moveCount:1
+I/flutter (14787): 📊 event: text_added
+D/UserSceneDetector(14787): invoke error.
+E/FileUtils(14787): err write to mi_exception_log
+I/ImeTracker(14787): com.parismitaglobalsolutions.suprabhat_app:36d07135: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController(14787): hide(ime(), fromIme=true)
+D/InputConnectionAdaptor(14787): The input method toggled cursor monitoring off
+D/ViewRootImplStubImpl(14787): requestedTypes: 8
+D/ViewRootImplStubImpl(14787): onAnimationStart
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.0
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.023797845
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.084657595
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.16504085
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+W/s.suprabhat_app(14787): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~yWc_wre5p0P6q6ZjfFowvA==/com.google.android.marvin.talkback-o3uvSzopIPgZGuLBzt54Hw==/base.apk' with 1 weak references
+W/s.suprabhat_app(14787): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~yWc_wre5p0P6q6ZjfFowvA==/com.google.android.marvin.talkback-o3uvSzopIPgZGuLBzt54Hw==/split_config.arm64_v8a.apk' with 1 weak references
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.25341216
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.34240395
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.42753685
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.506285
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.5774213
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.6405653
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.6958697
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.7437995
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.78498745
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.82013685
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.84995973
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.8751424
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.8963187
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.91406333
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.92888755
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9412397
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.95150864
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9600285
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9670849
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.97292036
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9777393
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9817138
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.98498833
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.98768365
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.98990035
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.991722
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9932179
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9944456
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.99545264
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9962782
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9969548
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.997509
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9979628
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9983343
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.99863833
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 1.0
+D/ViewRootImplStubImpl(14787): onAnimationEnd,canceled: false
+D/InsetsController(14787): cancelAnimation of types: 8, animType: 1, host: com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity invokeCallback=false reason=android.view.InsetsController.notifyFinished:1793 android.view.InsetsAnimationControlImpl.applyChangeInsets:310 android.view.InsetsController.lambda$new$3:870 android.view.InsetsController.$r8$lambda$meqKUiuVHZJFS86fhQQzBBmdABw:0 android.view.InsetsController$$ExternalSyntheticLambda11.run:0 android.view.Choreographer$CallbackRecord.run:1747 android.view.Choreographer$CallbackRecord.run:1756 android.view.Choreographer.doCallbacks:1270 android.view.Choreographer.doFrame:1160 android.view.Choreographer$FrameDisplayEventReceiver.run:1710
+I/ImeTracker(14787): com.parismitaglobalsolutions.suprabhat_app:8a57f9bb: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false
+I/ImeTracker(14787): com.parismitaglobalsolutions.suprabhat_app:36d07135: onHidden
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+I/HandWritingStubImpl(14787): getCurrentKeyboardType: 1
+W/RenderInspector(14787): QueueBuffer time out on com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity, count=1, avg=20 ms, max=20 ms.
+I/TRuntime.CctTransportBackend(14787): Making request to: https://crashlyticsreports-pa.googleapis.com/v1/firelog/legacy/batchlog
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1298134, downTime=1298134, phoneEventTime=20:17:01.203 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1298137, downTime=1298134, phoneEventTime=20:17:01.206 } moveCount:0
+I/TRuntime.CctTransportBackend(14787): Status Code: 200
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1299080, downTime=1299080, phoneEventTime=20:17:02.149 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1299183, downTime=1299080, phoneEventTime=20:17:02.252 } moveCount:2
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1301267, downTime=1301267, phoneEventTime=20:17:04.336 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1301342, downTime=1301267, phoneEventTime=20:17:04.411 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1303599, downTime=1303599, phoneEventTime=20:17:06.668 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1303601, downTime=1303599, phoneEventTime=20:17:06.670 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1304970, downTime=1304970, phoneEventTime=20:17:08.039 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1305123, downTime=1304970, phoneEventTime=20:17:08.192 } moveCount:9
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1305990, downTime=1305990, phoneEventTime=20:17:09.059 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1306064, downTime=1305990, phoneEventTime=20:17:09.133 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1307440, downTime=1307440, phoneEventTime=20:17:10.509 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1307508, downTime=1307440, phoneEventTime=20:17:10.577 } moveCount:1
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1308307, downTime=1308307, phoneEventTime=20:17:11.376 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1308387, downTime=1308307, phoneEventTime=20:17:11.456 } moveCount:0
+I/flutter (14787): 📊 event: sticker_added {emoji: 🌻}
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1309310, downTime=1309310, phoneEventTime=20:17:12.379 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1309617, downTime=1309310, phoneEventTime=20:17:12.686 } moveCount:27
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1310402, downTime=1310402, phoneEventTime=20:17:13.471 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1310404, downTime=1310402, phoneEventTime=20:17:13.473 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1311069, downTime=1311069, phoneEventTime=20:17:14.138 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1311125, downTime=1311069, phoneEventTime=20:17:14.194 } moveCount:1
+I/HandWritingStubImpl(14787): getCurrentKeyboardType: 1
+I/ImeTracker(14787): com.parismitaglobalsolutions.suprabhat_app:ac492b8b: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InputMethodManager(14787): showSoftInput() view=io.flutter.embedding.android.FlutterView{3368022 VFE...... .F...... 0,0-1080,2460 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/ImeTracker(14787): com.parismitaglobalsolutions.suprabhat_app:bd6e1d90: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InputMethodManager(14787): showSoftInput() view=io.flutter.embedding.android.FlutterView{3368022 VFE...... .F...... 0,0-1080,2460 #1 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+I/AssistStructure(14787): Flattened final assist data: 548 bytes, containing 1 windows, 3 views
+D/InputConnectionAdaptor(14787): The input method toggled cursor monitoring on
+D/InsetsController(14787): show(ime(), fromIme=true)
+D/InsetsController(14787): show(ime(), fromIme=true)
+I/ImeTracker(14787): com.parismitaglobalsolutions.suprabhat_app:bd6e1d90: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/ViewRootImplStubImpl(14787): requestedTypes: 8
+D/ViewRootImplStubImpl(14787): onAnimationStart
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.0
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.021079035
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.075651266
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.14905524
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.23124568
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.31551436
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.39754564
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.47470412
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.5455336
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.6093856
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.66614205
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.71602833
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.7594771
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.7970317
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.82928425
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.8568317
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.88024896
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9000728
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9167938
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9308519
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9426374
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.95249194
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.96071273
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.96755594
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.97324157
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.97795695
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9818615
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9850897
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.98775524
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9899533
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9917637
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9932533
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9944776
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.995483
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.99630773
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.99698377
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9975375
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.99799067
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.99836135
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9986643
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 1.0
+D/ViewRootImplStubImpl(14787): onAnimationEnd,canceled: false
+D/InsetsController(14787): cancelAnimation of types: 8, animType: 0, host: com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity invokeCallback=false reason=android.view.InsetsController.notifyFinished:1793 android.view.InsetsAnimationControlImpl.applyChangeInsets:310 android.view.InsetsController.lambda$new$3:870 android.view.InsetsController.$r8$lambda$meqKUiuVHZJFS86fhQQzBBmdABw:0 android.view.InsetsController$$ExternalSyntheticLambda11.run:0 android.view.Choreographer$CallbackRecord.run:1747 android.view.Choreographer$CallbackRecord.run:1756 android.view.Choreographer.doCallbacks:1270 android.view.Choreographer.doFrame:1160 android.view.Choreographer$FrameDisplayEventReceiver.run:1710
+I/ImeTracker(14787): com.parismitaglobalsolutions.suprabhat_app:ac492b8b: onShown
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1313243, downTime=1313243, phoneEventTime=20:17:16.312 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1313317, downTime=1313243, phoneEventTime=20:17:16.386 } moveCount:2
+I/flutter (14787): 📊 event: text_added
+I/ImeTracker(14787): com.parismitaglobalsolutions.suprabhat_app:9b08fde6: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InputConnectionAdaptor(14787): The input method toggled cursor monitoring off
+D/InsetsController(14787): hide(ime(), fromIme=true)
+D/ViewRootImplStubImpl(14787): requestedTypes: 8
+D/ViewRootImplStubImpl(14787): onAnimationStart
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.0
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.02379923
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.08466131
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.16504306
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+W/s.suprabhat_app(14787): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~yWc_wre5p0P6q6ZjfFowvA==/com.google.android.marvin.talkback-o3uvSzopIPgZGuLBzt54Hw==/base.apk' with 1 weak references
+W/s.suprabhat_app(14787): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~yWc_wre5p0P6q6ZjfFowvA==/com.google.android.marvin.talkback-o3uvSzopIPgZGuLBzt54Hw==/split_config.arm64_v8a.apk' with 1 weak references
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.25340188
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.3423842
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.42750868
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.50625074
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.5773901
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.6405377
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.69584626
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.7437795
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.78497005
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.82012165
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.84994704
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.87513095
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.89630896
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.91405594
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9288825
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.94123626
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9515062
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.96002686
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9670837
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+W/RenderInspector(14787): QueueBuffer time out on com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity, count=1, avg=16 ms, max=16 ms.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.97291917
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9777381
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9817127
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9849872
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9876826
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.98989934
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9917211
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9932171
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.994445
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9954522
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9962779
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.99695456
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9975088
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9979627
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9983342
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 0.9986383
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/ViewRootImplStubImpl(14787): onAnimationUpdate, value: 1.0
+D/ViewRootImplStubImpl(14787): onAnimationEnd,canceled: false
+D/InsetsController(14787): cancelAnimation of types: 8, animType: 1, host: com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity invokeCallback=false reason=android.view.InsetsController.notifyFinished:1793 android.view.InsetsAnimationControlImpl.applyChangeInsets:310 android.view.InsetsController.lambda$new$3:870 android.view.InsetsController.$r8$lambda$meqKUiuVHZJFS86fhQQzBBmdABw:0 android.view.InsetsController$$ExternalSyntheticLambda11.run:0 android.view.Choreographer$CallbackRecord.run:1747 android.view.Choreographer$CallbackRecord.run:1756 android.view.Choreographer.doCallbacks:1270 android.view.Choreographer.doFrame:1160 android.view.Choreographer$FrameDisplayEventReceiver.run:1710
+I/ImeTracker(14787): com.parismitaglobalsolutions.suprabhat_app:e32b45a9: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false
+I/ImeTracker(14787): com.parismitaglobalsolutions.suprabhat_app:9b08fde6: onHidden
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+I/HandWritingStubImpl(14787): getCurrentKeyboardType: 1
+W/RenderInspector(14787): QueueBuffer time out on com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity, count=2, avg=18 ms, max=18 ms.
+The overflowing RenderFlex has an orientation of Axis.vertical.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be seen. If the content is legitimately bigger than the available space, consider clipping it with a ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex, like a ListView.
+
+The specific RenderFlex in question is: RenderFlex#7ed74 relayoutBoundary=up8 OVERFLOWING
+...  parentData: offset=Offset(0.0, 0.0) (can use size)
+...  constraints: BoxConstraints(0.0<=w<=Infinity, h=72.0)
+...  size: Size(58.0, 72.0)
+...  direction: vertical
+...  mainAxisAlignment: start
+...  mainAxisSize: max
+...  crossAxisAlignment: center
+...  verticalDirection: down
+...  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+====================================================================================================
+
+======== Exception caught by rendering library =====================================================
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 3.0 pixels on the bottom.
+
+The relevant error-causing widget was:
+  Column Column:file:///C:/Users/gupta/OneDrive/Documents/suprabhat_app/lib/widgets/panels/frame_panel.dart:107:16
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1315763, downTime=1315763, phoneEventTime=20:17:18.832 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1315925, downTime=1315763, phoneEventTime=20:17:18.994 } moveCount:30
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1318299, downTime=1318299, phoneEventTime=20:17:21.367 } moveCount:0
+I/MiInputConsumer(14787): optimized resample latency: 14367445 ns
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1319163, downTime=1318299, phoneEventTime=20:17:22.232 } moveCount:59
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1320639, downTime=1320639, phoneEventTime=20:17:23.708 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1320814, downTime=1320639, phoneEventTime=20:17:23.883 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1322324, downTime=1322324, phoneEventTime=20:17:25.393 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1322374, downTime=1322324, phoneEventTime=20:17:25.443 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1323848, downTime=1323848, phoneEventTime=20:17:26.917 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1324101, downTime=1323848, phoneEventTime=20:17:27.170 } moveCount:16
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1325012, downTime=1325012, phoneEventTime=20:17:28.081 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1325067, downTime=1325012, phoneEventTime=20:17:28.136 } moveCount:10
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1325831, downTime=1325831, phoneEventTime=20:17:28.900 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1326084, downTime=1325831, phoneEventTime=20:17:29.153 } moveCount:14
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1327064, downTime=1327064, phoneEventTime=20:17:30.133 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1327297, downTime=1327064, phoneEventTime=20:17:30.366 } moveCount:16
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1327897, downTime=1327897, phoneEventTime=20:17:30.965 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1327947, downTime=1327897, phoneEventTime=20:17:31.016 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1329637, downTime=1329637, phoneEventTime=20:17:32.706 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1329640, downTime=1329637, phoneEventTime=20:17:32.709 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1330742, downTime=1330742, phoneEventTime=20:17:33.811 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1330819, downTime=1330742, phoneEventTime=20:17:33.888 } moveCount:11
+I/flutter (14787): 📊 event: template_applied {template: t3}
+I/Ads     (14787): Use RequestConfiguration.Builder().setTestDeviceIds(Arrays.asList("0CF5987F044F7A840E0D1377A54E4166")) to get test ads on this device.
+D/AudioManager(14787): getMode: mode=0, callApp=com.parismitaglobalsolutions.suprabhat_app
+I/AudioManager(14787): In isSpeakerphoneOn() calling application: com.parismitaglobalsolutions.suprabhat_app
+W/ServiceBindIntentUtils(14787): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.CACHE
+E/FileUtils(14787): err write to mi_exception_log
+W/ServiceBindIntentUtils(14787): Dynamic lookup for intent failed for action: com.google.android.gms.ads.service.START
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1331649, downTime=1331649, phoneEventTime=20:17:34.718 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1331736, downTime=1331649, phoneEventTime=20:17:34.805 } moveCount:4
+I/DynamiteModule(14787): Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:261710500
+I/DynamiteModule(14787): Selected remote version of com.google.android.gms.ads.dynamite, version >= 261710500
+E/FileUtils(14787): err write to mi_exception_log
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+D/FlutterJNI(14787): Sending viewport metrics to the engine.
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1333517, downTime=1333517, phoneEventTime=20:17:36.586 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1333578, downTime=1333517, phoneEventTime=20:17:36.647 } moveCount:1
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1334446, downTime=1334446, phoneEventTime=20:17:37.515 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1334511, downTime=1334446, phoneEventTime=20:17:37.580 } moveCount:5
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_DOWN, id[0]=0, pointerCount=1, eventTime=1335159, downTime=1335159, phoneEventTime=20:17:38.228 } moveCount:0
+I/MIUIInput(14787): [MotionEvent] ViewRootImpl windowName 'com.parismitaglobalsolutions.suprabhat_app/com.parismitaglobalsolutions.suprabhat_app.MainActivity', { action=ACTION_UP, id[0]=0, pointerCount=1, eventTime=1335161, downTime=1335159, phoneEventTime=20:17:38.230 } moveCount:0
