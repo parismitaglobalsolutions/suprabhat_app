@@ -1,136 +1,548 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file guides Claude Code (claude.ai/code) in this repo. It reflects
+**v1.0.1+2** — the build currently in Play Store review.
 
-## Project Overview
+## Project overview
 
-**Suprabhat App** (v2.0.0) is a Flutter mobile app for creating morning greeting images. Users pick a background (gallery, camera, built-in asset, or Pexels online search), compose text + emoji stickers over it, apply frames/filters, and share via WhatsApp or other platforms. Target platforms: Android, iOS, Web, Desktop (single codebase). UI labels target Hindi/Gujarati/English users.
+**Suprabhat** — a Flutter Android app that lets older Hindi/Gujarati/English
+users create and share morning greeting images. Users pick a background
+(system Photo Picker, camera, or Pexels search), compose text + emoji
+stickers over it, apply decorative Pexels frames, and share via WhatsApp or
+save to the device gallery. Business goal: daily-active users monetised via
+AdMob. Default language is **Hindi**.
+
+Package: `com.parismitaglobalsolutions.suprabhat_app`. Android-only for now
+(ios/ exists as bare Flutter scaffold but is not configured).
 
 ## Commands
 
 ```bash
-flutter pub get          # Install dependencies
-flutter analyze          # Static analysis (lints via flutter_lints in analysis_options.yaml)
-dart format lib/         # Format code
-flutter test             # Run tests (none exist yet; add to test/)
-flutter test test/foo_test.dart   # Run a single test file
+flutter pub get                               # Install dependencies
+flutter analyze                               # Static analysis (flutter_lints)
+dart format lib/                              # Format code
 
-# Run / build WITH secrets injected (Pexels key + AdMob IDs). Prefer the scripts:
-./scripts/run-dev.ps1                       # debug run with secrets.json
-./scripts/build-release.ps1                 # obfuscated release APK with secrets
-
-# Equivalent raw commands:
-flutter run   --dart-define-from-file=secrets.json
-flutter build apk --release --dart-define-from-file=secrets.json --obfuscate --split-debug-info=symbols
+# Debug / release with secrets injected. Prefer the scripts:
+./scripts/run-dev.ps1                         # debug run, secrets.json loaded
+./scripts/build-release.ps1                   # obfuscated release APK
+./scripts/build-release-aab.ps1               # obfuscated release AAB (Play upload)
 ```
 
-**Always pass `--dart-define-from-file=secrets.json`** (or use the scripts) — without it the Pexels key and real AdMob IDs are empty and the app falls back to test ad units. Copy `secrets.example.json` → `secrets.json` first (git-ignored). See SECURITY.md.
+**Always pass `--dart-define-from-file=secrets.json`** (or use the scripts) —
+without it the Pexels key and real AdMob IDs are empty. Copy
+`secrets.example.json` → `secrets.json` (git-ignored) and fill it in first.
+See [SECURITY.md](SECURITY.md).
 
-## Architecture
+## Navigation flow
 
-Screen-based architecture with **no state management library** — all editing state lives in `EditorScreen` via `setState()`.
-
-### Navigation Flow
 ```
-HomeScreen ─┬─→ ImageSourceScreen ──(pushReplacement)──→ EditorScreen ──→ PreviewScreen
-            └─→ EditorScreen directly  (Browse Templates / template card → initialTemplate or initialTab: 4)
+SplashScreen (animated 1.6s)
+  └→ MaintenanceGate
+       └→ HomeScreen ─┬─→ ImageSourceScreen ──(pushReplacement)──→ EditorScreen ──→ PreviewScreen
+                      └─→ EditorScreen directly (templates strip / Browse Templates)
 ```
-`EditorScreen` is the central state container. It is entered with named constructor params (`initialBgMemory` / `initialBgAsset` / `initialBgNetworkUrl` / `initialBgColor1/2` / `initialTemplate` / `initialTab`) — only one background source is ever active at a time.
 
-### Canvas Element Model (polymorphic)
-The canvas holds a `List<CanvasElement>` — an abstract base ([lib/models/canvas_element.dart](lib/models/canvas_element.dart)) with two concrete subclasses:
-- `TextElement` ([lib/models/text_element.dart](lib/models/text_element.dart)) — text, font, color, weight, italic, shadow, optional bgColor box
-- `StickerElement` ([lib/models/sticker_element.dart](lib/models/sticker_element.dart)) — emoji + baseSize
+`MaintenanceGate` wraps `HomeScreen` and swaps to `MaintenanceScreen` the
+moment `RemoteConfigService.maintenanceMode` flips true — no app restart
+needed.
 
-Every element carries shared transform state: `position` (Offset), `scale`, `rotation`, `isSelected`. All mutations go through immutable copies via `copyWith()`, plus the base-class helpers `withTransform(...)` and `withSelection(...)`. **Always replace the element in the list** rather than mutating: `setState(() => _elements[i] = _elements[i].withTransform(...))`.
+## Architecture (no state-management library)
 
-### Canvas Layering (Stack order, in [lib/widgets/canvas_area.dart](lib/widgets/canvas_area.dart))
-1. Background (memory image / asset / network / gradient fallback), optionally wrapped in `ColorFiltered`
-2. Frame PNG overlay (`assets/frames/`) at `frameOpacity`
-3. `_CanvasElementWidget` per element (drag + pinch-scale + rotate)
+`EditorScreen` is the central state container; all editing state lives in
+its `State` via `setState()`. It is entered with named constructor params
+(`initialBgMemory` / `initialBgAsset` / `initialBgNetworkUrl` /
+`initialBgColor1/2` / `initialTemplate` / `initialTab` / `autoExport`) —
+only one background source is ever active at a time.
 
-`CanvasArea` is wrapped in a `RepaintBoundary` keyed by `repaintKey` — this is what gets rendered to PNG. The canvas is square (`size = screen width`).
+### Canvas element model (polymorphic)
 
-**Element gesture detail:** `_CanvasElementWidget` adds `_kPad` (28px) of transparent padding around content to widen the pinch hit-area, and offsets its `Positioned` by `-_kPad` so visible content stays exactly at `element.position`. A single `onScaleUpdate` handles pan, pinch-scale (clamped 0.25–5.0), and rotation together.
+The canvas holds a `List<CanvasElement>` — an abstract base
+([lib/models/canvas_element.dart](lib/models/canvas_element.dart)) with two
+concrete subclasses:
 
-### Editor State & Undo
-`_EditorScreenState` holds elements, selection index, active tab, background source, frame index/opacity, and filter values (brightness/contrast/warmth). Undo is a snapshot stack of `List<CanvasElement>` (`_snapshot()` before mutating ops, capped at 20 entries). Note: undo snapshots **elements only** — not background/frame/filter changes.
+- `TextElement` ([lib/models/text_element.dart](lib/models/text_element.dart))
+  — text, font, color, weight, italic, shadow, optional bgColor box
+- `StickerElement` ([lib/models/sticker_element.dart](lib/models/sticker_element.dart))
+  — emoji + baseSize
 
-### Bottom Tab Panels
-The toolbar has 5 tabs (`_activeTab`, where `-1` = closed). Each maps to a panel widget in [lib/widgets/panels/](lib/widgets/panels/):
-- 0 Text → `TextEditPanel` (edits selected text; shows "Add Text" CTA + dialog when nothing selected)
-- 1 Stickers → `StickerPanel` (emoji categories from `StickerData`)
-- 2 Frames → `FramePanel`
-- 3 Filters → `FilterPanel`
-- 4 Templates → `TemplatePanel`
+Every element carries shared transform state: `position` (Offset), `scale`,
+`rotation`, `isSelected`. All mutations go through immutable copies via
+`copyWith()`. **Always replace the element in the list** rather than
+mutating: `setState(() => _elements[i] = _elements[i].withTransform(...))`.
+
+**Type-covariance gotcha:** `_elements` is declared `List<CanvasElement>`
+but Dart's covariance lets a `.map((tt) => TextElement(...)).toList()` land
+there and silently narrow the runtime type to `List<TextElement>`. Later
+`_elements.add(StickerElement(...))` then throws. `_applyTemplate` uses
+`.map<CanvasElement>(...)` to keep the list element-type wide.
+
+### Canvas layering
+
+[lib/widgets/canvas_area.dart](lib/widgets/canvas_area.dart) Stack order:
+
+1. Background (memory image / asset / network URL / gradient fallback),
+   optionally wrapped in `ColorFiltered` for brightness/contrast/warmth.
+2. **Pexels frame overlay** (Image.network from `PexelsCacheService`
+   lookup against `kFrames[selectedFrame].id`) at `frameOpacity`. Renders
+   only when the URL has resolved; silently absent until it does.
+3. `_CanvasElementWidget` per element (drag + pinch-scale + rotate).
+
+`CanvasArea` is wrapped in a `RepaintBoundary` keyed by `repaintKey` —
+this is what gets rendered to PNG. Canvas is square (`size = screen width`).
+
+**Element gesture detail:** `_CanvasElementWidget` adds `_kPad` (28 px) of
+transparent padding around content to widen the pinch hit-area, offsets
+its `Positioned` by `-_kPad` so visible content stays at `element.position`.
+A single `onScaleUpdate` handles pan, pinch-scale (clamped 0.25–5.0), and
+rotation together.
+
+### Font rendering in the canvas
+
+All three canvas fonts (Poppins, NotoSans, YatraOne) are **bundled** in
+pubspec.yaml — no network resolution. `canvas_area._resolveTextStyle`
+returns a `TextStyle` with raw `fontFamily` + `fontFamilyFallback:
+['NotoSans']` so Devanagari/Gujarati glyphs on Poppins or YatraOne
+automatically fall through to NotoSans. Unknown family names fall back to
+NotoSans wholesale (never crash with "No font family by name X").
+
+### Editor state & undo
+
+`_EditorScreenState` holds: elements, selection index, active tab,
+background source, frame index + opacity, filter values (brightness,
+contrast, warmth). Undo is a snapshot stack of `List<CanvasElement>`
+(`_snapshot()` before mutating ops, capped at 20 entries). Note: undo
+snapshots **elements only** — not background/frame/filter changes.
+
+`resizeToAvoidBottomInset: true` so the Text panel + TextField lift above
+the keyboard.
+
+### Bottom tab panels
+
+The toolbar has 5 tabs (`_activeTab`, where `-1` = closed). Each maps to
+a panel widget in [lib/widgets/panels/](lib/widgets/panels/):
+
+- **0 Text** → `TextEditPanel` (edits selected text; shows "Add Text" CTA
+  + dialog when nothing selected). Text alignment uses 3 explicit icon
+  buttons (left/center/right) that each set the alignment directly, not a
+  cycling chip.
+- **1 Stickers** → `StickerPanel` (emoji categories from `StickerData`).
+- **2 Frames** → `FramePanel` — Pexels-backed `kFrames`, with a shuffle
+  icon to re-resolve all URLs.
+- **3 Filters** → `FilterPanel`.
+- **4 Templates** → `TemplatePanel` — Pexels-backed `kTemplates`.
 
 Panel height is hardcoded per-tab in `_panelHeight`.
 
-### Export & Share Flow
-`_exportAndPreview()` deselects the active element, then in a post-frame callback calls `RenderRepaintBoundary.toImage(pixelRatio: 3.0)` → PNG bytes → pushes `PreviewScreen(imageBytes:)`. `SaveShareService` ([lib/services/save_share_service.dart](lib/services/save_share_service.dart)) writes bytes to the app documents dir and invokes `share_plus`.
+### Export, save, share
 
-### Services & Utils
-- [lib/services/image_service.dart](lib/services/image_service.dart) — `image_picker` gallery/camera (returns `Uint8List`, capped at 1080px / quality 85)
-- [lib/services/api_service.dart](lib/services/api_service.dart) — Pexels image search (square orientation, 20/page); `ApiService.isConfigured` gates UI when no key
-- [lib/utils/filter_utils.dart](lib/utils/filter_utils.dart) — builds a 5×4 `ColorFilter.matrix` from brightness/contrast/warmth; `isDefault()` skips the filter when untouched
-- [lib/utils/constants.dart](lib/utils/constants.dart) — `AppColors`, `AppFonts.options`, `kPresetColors`, `StickerData`, `FrameAssets.paths`, `BackgroundAssets.paths`, and `ApiConfig.pexelsApiKey`
-- [lib/utils/templates_data.dart](lib/utils/templates_data.dart) — `kTemplates`; `TemplateText` uses **fractional** `xFraction`/`yFraction` (0–1 of canvas) that `_applyTemplate` multiplies by canvas size to position text
+`_exportAndPreview()` deselects the active element, then in a post-frame
+callback calls `RenderRepaintBoundary.toImage(pixelRatio: 3.0)` → PNG
+bytes → pushes `PreviewScreen(imageBytes:)`.
 
-## Monetization & Retention (added for the revenue model)
+[lib/services/save_share_service.dart](lib/services/save_share_service.dart):
 
-The business goal is daily-active users (older audience sending morning greetings) monetized via AdMob. Supporting systems:
+- `saveToGallery(bytes)` → writes to the **device Photos gallery** via the
+  `gal` package (MediaStore on Android, Photos library on iOS) under album
+  "Suprabhat". Returns `SaveStatus.success` / `permissionDenied` / `failed`.
+  Permission-denied triggers a dialog with an "Open Settings" button
+  (`Gal.open()`).
+- `shareImage(bytes)` → writes a private copy to the app documents dir and
+  invokes `share_plus`'s share sheet.
 
-- **Ads** — [lib/services/ad_service.dart](lib/services/ad_service.dart): `AdConfig` (env-injected IDs, falls back to Google **test** ad units when absent — never serves real ads in dev), `AdService.init()` (called in `main`), `BannerAdWidget` (renders zero-height until loaded; pinned at bottom of Home), and `InterstitialAdService` (singleton, frequency-capped: every 2nd qualifying action + ≥60s apart, preloads next). Interstitial fires via `_withAd(...)` on Share in [preview_screen.dart](lib/screens/preview_screen.dart). AdMob app ID is in `AndroidManifest.xml` (public, not a secret).
-- **Daily quote** — [lib/services/quote_service.dart](lib/services/quote_service.dart) loads `assets/data/quotes.json` (offline, hi/gu/en) and `todaysQuote()` is deterministic by calendar day. Shown in the Home "Quote of the Day" card.
-- **Daily greeting builder** — `dailyTemplate()` / `todaysGreetingTemplate()` in [templates_data.dart](lib/utils/templates_data.dart) compose today's quote onto a daily-rotating template's colours (auto-picks readable text colour from background luminance).
-- **One-tap share** — `EditorScreen(autoExport: true)` renders the initial template then jumps straight to `PreviewScreen` (skips editing). The Quote-of-the-Day card uses this; Back still lands in the editor for tweaks.
-- **Notifications** — [lib/services/notification_service.dart](lib/services/notification_service.dart): `flutter_local_notifications` + `timezone`; daily ~7 AM reminder via `zonedSchedule(... matchDateTimeComponents: time)`. Permission requested through a gentle one-time dialog in `HomeScreen` (gated by `StreakService.notifPrompted`). Uses `inexactAllowWhileIdle` (no exact-alarm permission needed).
-- **Streak** — [lib/services/streak_service.dart](lib/services/streak_service.dart): `shared_preferences`-backed daily streak. `recordSentToday()` is called on successful Share; `currentStreak`/`sentToday` drive the `_StreakBadge` in the Home header. Streak resets if last send was before yesterday.
+## Platform services
 
-`HomeScreen` is now a `StatefulWidget`; its `_go(...)` helper re-`setState`s on return so the streak badge refreshes after sharing.
+[lib/services/](lib/services/) holds the platform-shaped services that are
+reused across apps. They're independent of Suprabhat's editor features:
 
-## Crash Reporting & Analytics (Firebase)
+### Crash reporting + analytics — `AppLog`
 
-All crash/event logging goes through one facade: `AppLog` in [lib/services/analytics_service.dart](lib/services/analytics_service.dart) (Firebase Core + Crashlytics + Analytics).
-- `AppLog.init()` is the **first** thing in `main()`. It boots Firebase and routes `FlutterError.onError` + `PlatformDispatcher.instance.onError` to Crashlytics. It is wrapped in try/catch and platform-gated, so a missing/!mobile Firebase config can never crash the app (e.g. Windows desktop dev runs fine — logging just no-ops).
-- **Event/key logging (the "find the place" part):**
-  - `AppLog.event(name, params)` → Analytics `logEvent` **and** a Crashlytics breadcrumb, so a crash report shows the trail of actions before it.
-  - `AppLog.setKey(k, v)` / `AppLog.screen(name)` → Crashlytics custom keys (searchable context like current screen / language) + Analytics user property / screen_view.
-  - `AppLog.error(e, stack, reason:)` → non-fatal `recordError`. Used in the Pexels search and canvas-export catch blocks.
-  - `AppLog.testCrash()` exists to verify Crashlytics end-to-end.
-- **Instrumented events:** `app_opened`, `home`/`image_source`/`editor`/`preview` screens, `create_greeting_tapped`, `quote_of_day_tapped`, `language_changed`, `notif_opt_in`, `background_chosen{source}`, `pexels_search{query}` + `pexels_search_result`, `text_added`, `sticker_added`, `template_applied`, `export_started`, `image_saved`, `share_tapped`, `share_success{streak}`. Event names avoid Analytics' reserved set; add new ones the same way.
-- **Native setup:** `android/app/google-services.json` (package `com.parismitaglobalsolutions.suprabhat_app`, project `suprabhat-321a4`); the `com.google.gms.google-services` + `com.google.firebase.crashlytics` Gradle plugins are declared in `android/settings.gradle.kts` and applied in `android/app/build.gradle.kts`. `Firebase.initializeApp()` needs no `firebase_options.dart` on Android (reads the google-services resources). `google-services.json` is Firebase config (not a code secret), but iOS would need its own `GoogleService-Info.plist` (not yet added).
+[analytics_service.dart](lib/services/analytics_service.dart). Facade over
+Firebase Core + Crashlytics + Analytics.
 
-## Localization (Hindi / Gujarati / English)
+- `AppLog.init()` is the **first** thing in `main()`. Boots Firebase and
+  routes `FlutterError.onError` + `PlatformDispatcher.instance.onError`
+  to Crashlytics. Wrapped in try/catch and platform-gated so a missing
+  config never crashes startup.
+- `AppLog.event(name, params)` → Analytics `logEvent` **and** a Crashlytics
+  breadcrumb, so a crash report shows the trail before it.
+- `AppLog.setKey(k, v)` / `AppLog.screen(name)` → Crashlytics custom keys
+  (searchable context like current screen / language) + Analytics user
+  property / screen_view.
+- `AppLog.error(e, stack, reason:)` → non-fatal `recordError`.
+- All `debugPrint` calls are wrapped in `if (kDebugMode)` so R8 strips
+  them from release builds (zero logcat noise, no string formatting cost).
 
-Lightweight, no codegen. **Default language is Hindi.**
-- [lib/l10n/app_strings.dart](lib/l10n/app_strings.dart) — `kStrings`: `key -> {hi, gu, en}` translation table.
-- [lib/services/locale_service.dart](lib/services/locale_service.dart) — `LocaleService.locale` (a `ValueNotifier<String>`, persisted via `shared_preferences`); `tr('key')` resolves the current language (falls back en → key). `main.dart` wraps `MaterialApp` in a `ValueListenableBuilder` on `LocaleService.locale`, so changing language rebuilds the whole app. `localizationsDelegates` use `flutter_localizations` (Global*Localizations) for built-in widgets.
-- **Adding a string:** add a key to `kStrings` (all three langs), then use `tr('key')` in the widget. Keep brand "Suprabhat" and emojis untranslated.
-- The Home header has a 🌐 language switcher (`_pickLanguage`). The daily quote is language-aware: `QuoteService.todaysQuote(lang: …)` filters `quotes.json` by `lang`.
-- **Font note:** UI chrome is Poppins (no Devanagari/Gujarati glyphs), so `ThemeData.textTheme` sets `fontFamilyFallback: ['NotoSans']` (bundled) — Hindi/Gujarati render offline. Canvas text picks `NotoSans` for hi/gu.
+Instrumented events (incomplete list): `app_opened`, screen views,
+`create_greeting_tapped`, `quote_of_day_tapped`, `quote_refresh`,
+`quote_copy`, `quote_share_image`, `language_changed`, `background_chosen`,
+`pexels_search`, `pexels_shuffle`, `text_added`, `sticker_added`,
+`template_applied`, `export_started`, `image_saved` (with `status` enum),
+`share_success`, `share_app_link` (with `lang`), `update_available`,
+`update_immediate_start`, `update_flexible_start`,
+`update_flexible_complete`, `review_rate_tapped`, `review_dismissed`,
+`notif_opt_in` (with `granted`), `notif_tap_local`, `notif_tap_fcm`,
+`notif_tap_fcm_initial`, `notif_received_foreground`.
+
+### Remote Config — `RemoteConfigService`
+
+[remote_config_service.dart](lib/services/remote_config_service.dart).
+Pulls live flags from Firebase Remote Config. Exposes `ValueNotifier`s so
+UI rebuilds when ops flip flags in the Firebase console (no restart).
+
+Remote Config keys:
+
+- `maintenance_mode` (bool, default false) — flips `MaintenanceGate` to
+  the maintenance screen.
+- `maintenance_message` (string) — body text on the maintenance screen.
+- `force_update` (bool, default false) — true → immediate (blocking)
+  update flow; false → flexible (background download + restart prompt).
+- `pexels_api_key` (string, default empty) — overrides the baked-in
+  Pexels key. `ApiConfig.pexelsApiKey` prefers this; falls back to the
+  `--dart-define`-injected value. Lets ops rotate / kill the key without
+  a new APK.
+- `template_queries` (JSON string, default `{}`) — `{"t1":"diwali","…"}`
+  swaps the Pexels search query per template id. Lets ops re-theme by
+  festival from the console without an update.
+- `frame_queries` (JSON string, default `{}`) — same shape for
+  decorative frame overlays.
+
+`RemoteConfigService.onConfigUpdated` subscribes to live updates (typically
+arrives within seconds of a console publish); cache minimum fetch interval
+is 1 h. `refresh()` bypasses the cache (used by maintenance screen's
+"Try again" button).
+
+### Maintenance screen + gate
+
+[maintenance_screen.dart](lib/screens/maintenance_screen.dart) has both:
+
+- `MaintenanceGate(child: ...)` — a `ValueListenableBuilder` that swaps
+  the child for `MaintenanceScreen` when `maintenanceMode` is true. Used
+  by `SplashScreen._goHome` to wrap `HomeScreen`.
+- `MaintenanceScreen` — friendly full-screen takeover with the logo, the
+  localised maintenance message, and a "Try again" button that
+  re-fetches Remote Config.
+
+### In-app update — `UpdateService`
+
+[update_service.dart](lib/services/update_service.dart). Wraps Google
+Play's in-app update API (Android-only, no-ops on iOS / sideloaded).
+Called from `HomeScreen.initState` post-frame.
+
+- `RemoteConfigService.forceUpdate=true` → `InAppUpdate.performImmediateUpdate()`
+  (blocking full-screen).
+- Otherwise → `startFlexibleUpdate()` + `completeFlexibleUpdate()`
+  (background download + restart prompt).
+- `_checkedThisSession` gates so it runs once per app session.
+
+### Rate the app — `ReviewService` + feedback dialog
+
+[review_service.dart](lib/services/review_service.dart) +
+[widgets/feedback_dialog.dart](lib/widgets/feedback_dialog.dart).
+
+- `ReviewService.recordShare()` called after each successful share
+  (preview_screen `_share`). After `_minShares = 3`, `shouldAsk()` returns
+  true.
+- Home screen post-frame calls `showFeedbackDialogIfReady(context)` ~2 s
+  after launch. Dialog → "Rate Now" triggers `InAppReview.requestReview()`
+  (falls back to `openStoreListing()`). "Later" dismisses — in both cases
+  `_kReviewAsked` is set so we never re-prompt (Google guidance).
+
+### Firebase Cloud Messaging — `MessagingService`
+
+[messaging_service.dart](lib/services/messaging_service.dart).
+
+- Every install subscribes to topic `all_users` on first launch →
+  broadcast from Firebase Console → Messaging reaches the fleet without
+  per-user token bookkeeping.
+- Background handler is a top-level `@pragma('vm:entry-point')` function
+  (FCM requirement) — no-op since Android auto-renders the notification.
+- Foreground messages re-render via local notifications (Android drops
+  foreground FCM by default).
+- Tap-to-open: Android's default click action launches MainActivity
+  (singleTop). Taps are logged as `notif_tap_fcm` /
+  `notif_tap_fcm_initial`.
+
+### Local notifications — `NotificationService`
+
+[notification_service.dart](lib/services/notification_service.dart).
+`flutter_local_notifications` + `timezone`.
+
+- `scheduleDailyMorning(hour=7)` → `zonedSchedule(... matchDateTimeComponents:
+  time)` with `AndroidScheduleMode.inexactAllowWhileIdle` (no exact-alarm
+  permission needed).
+- `hasBeenPrompted` / `markPrompted()` — persisted via SharedPreferences
+  so the opt-in dialog never re-prompts.
+- Small icon: `@drawable/ic_notification` (monochrome vector sunrise;
+  Android tints it with `notification_color` = brand orange).
+- `show(...)` helper used by `MessagingService` to re-render FCM
+  foreground messages.
+
+### Ads — `AdService` + singletons
+
+[ad_service.dart](lib/services/ad_service.dart).
+
+- `AdConfig.bannerId` / `interstitialId` injected via `secrets.json`;
+  default to Google's official **test** units when absent (dev never
+  serves real ads).
+- `AdConfig.testDeviceIds` — hardcoded list of dev / QA device hex IDs.
+  **CRITICAL**: a real ad tap from a non-test device = AdMob account
+  flagged for invalid traffic. Add every dev device here. Registered via
+  `updateRequestConfiguration()` **before** `MobileAds.instance.initialize()`
+  so even the first ad is test traffic.
+- `BannerAdWidget` — zero-height until loaded; pinned at the bottom of
+  home (does not break layout when ad hasn't loaded yet).
+- `InterstitialAdService.instance` — frequency-capped singleton (`_everyN=2`
+  qualifying actions, `_minInterval=60s`), preloads the next ad after
+  each show. `_withAd(action)` on Share, WhatsApp share and
+  Save-to-Device buttons on `PreviewScreen`.
+
+### Share the app
+
+[share_app_service.dart](lib/services/share_app_service.dart).
+`ShareAppService.shareLink()` — localised message (`tr('share_app_text')`)
++ Play Store URL via `share_plus`. Triggered by the share icon on the
+home header.
+
+### Pexels image cache — `PexelsCacheService`
+
+[pexels_cache_service.dart](lib/services/pexels_cache_service.dart).
+Resolves and caches a Pexels image URL for any `PexelsResolvable` (both
+`TemplateItem` and `FrameItem` implement it).
+
+- SharedPreferences-persisted (`pexels_template_<id>` → `"<ts>|<url>"`),
+  7-day TTL.
+- `prefetch(items)` on app startup for `kTemplates ∪ kFrames` so
+  thumbnails are ready by the time the user scrolls.
+- `revision` `ValueNotifier<int>` bumped on every eviction — template
+  / frame thumbnail widgets listen and re-resolve so a "Shuffle" tap
+  instantly refreshes the strip without manual plumbing.
+- `shuffleAll(items)` wipes and re-fetches — used by the shuffle icon
+  on the home templates strip and the frame panel.
+
+### Localization — `LocaleService` + `tr()`
+
+[locale_service.dart](lib/services/locale_service.dart).
+`LocaleService.locale` (`ValueNotifier<String>`, persisted). `tr('key')`
+resolves against `kStrings` in
+[app_strings.dart](lib/l10n/app_strings.dart) (key → `{hi, gu, en}`
+table), falls back to English, falls back to the key.
+
+`main.dart` wraps `MaterialApp` in a `ValueListenableBuilder` on
+`LocaleService.locale`, so changing language rebuilds the whole app.
+`localizationsDelegates` use `flutter_localizations`.
+
+Default language: **Hindi**. Home header has a 🌐 language switcher and a
+share icon (direct `ShareAppService.shareLink()` — no bottom sheet).
+
+### Quotes — `QuoteService`
+
+[quote_service.dart](lib/services/quote_service.dart). Loads
+`assets/data/quotes.json` at startup.
+
+- `todaysQuote(lang)` — deterministic per-calendar-day (all users see the
+  same quote on the same date).
+- `randomQuote(lang, exclude)` — random from the bundled pool.
+- `freshQuote(lang)` — for English, tries
+  `https://zenquotes.io/api/random`; falls back to `randomQuote` on any
+  failure (offline, rate limit, parse error). Hindi/Gujarati always use
+  the bundled pool.
+
+The Quote-of-the-Day card (`_QuoteOfDayCard` in `home_screen.dart`) is
+stateful with three icon action buttons: **Refresh** (next random /
+fresh), **Copy** (clipboard + snackbar), **Share** (opens editor with
+`greetingTemplateFor(currentQuote)` + `autoExport: true` — editor flow,
+not raw text share). Tapping the card body opens the same editor flow
+using today's deterministic quote.
+
+## Pexels-driven templates + frames
+
+Both are compile-time lists with runtime query overrides from Remote Config:
+
+- [templates_data.dart](lib/utils/templates_data.dart) — `kTemplates` (8
+  items). Each `TemplateItem` has `id`, `name`, `defaultQuery`, gradient
+  colours (fallback while the Pexels image loads), and a `List<TemplateText>`
+  with **fractional** `xFraction` / `yFraction` positions (`_applyTemplate`
+  multiplies by canvas size). `TemplateItem.query` is a getter that reads
+  `RemoteConfigService.templateQuery(id)` first, then falls back to
+  `defaultQuery`.
+- [frames_data.dart](lib/utils/frames_data.dart) — `kFrames` (5 items,
+  decorative overlays: Floral / Bokeh / Sparkle / Vintage / Festive).
+  Same `query` getter pattern with `RemoteConfigService.frameQuery(id)`.
+
+Thumbnail widgets (home `_TemplateCard`, editor `_TemplateTile`, frame
+`_PexelsThumb`) are all stateful, listen to `PexelsCacheService.revision`,
+and re-resolve on bump. Load-state UX: gradient placeholder while
+resolving, dark scrim behind text for legibility when the photo lands,
+graceful fallback to the gradient if the URL 404s.
+
+### Daily greeting composition
+
+[templates_data.dart](lib/utils/templates_data.dart):
+
+- `dailyTemplate()` — rotates through `kTemplates` by calendar day.
+- `greetingTemplateFor(Quote q)` — builds a `TemplateItem` carrying `q` as
+  its main text on today's base template's Pexels image + colours.
+  Auto-picks a readable text colour from the background's luminance.
+- `todaysGreetingTemplate()` — thin wrapper using today's deterministic
+  quote. Used by the quote card body tap.
+
+## Secrets, signing, release pipeline
+
+### secrets.json (git-ignored)
+
+Injected at build time via `--dart-define-from-file=secrets.json`. Holds
+`PEXELS_API_KEY`, `ADMOB_BANNER_ANDROID`, `ADMOB_INTERSTITIAL_ANDROID`.
+Template: `secrets.example.json`. Pexels key can also be overridden at
+runtime via Remote Config `pexels_api_key`.
+
+### Release signing
+
+- `android/key.properties` (git-ignored) — holds `storeFile`,
+  `storePassword`, `keyAlias`, `keyPassword`.
+- Keystore: `C:/Users/gupta/.android/suprabhat-upload.jks` (outside the
+  project). When it moves to the Mac, update `storeFile` to the Mac path.
+- `android/app/build.gradle.kts` reads `key.properties` if present and
+  signs release with it; falls back to the debug keystore otherwise
+  (so `flutter run --release` still works for dev).
+- Template at `android/key.properties.template` with the `keytool`
+  command baked into the comments.
+
+### R8 / ProGuard
+
+`android/app/build.gradle.kts` enables `isMinifyEnabled = true` and
+`isShrinkResources = true` on release.
+[android/app/proguard-rules.pro](android/app/proguard-rules.pro) holds
+keep rules for Flutter engine, Firebase, AdMob, Play Core
+(in_app_update / in_app_review), local notifications, share_plus,
+image_picker, path_provider, permission_handler, Kotlin coroutines +
+metadata. `SourceFile` / `LineNumberTable` preserved for Crashlytics.
+
+### Obfuscation
+
+Release scripts pass `--obfuscate --split-debug-info=symbols`. The
+`symbols/` folder is git-ignored but **keep it private** — you need it
+to de-obfuscate Crashlytics traces. Archive a copy per release before a
+new release build overwrites it.
+
+## Permissions (Play Store policy-compliant)
+
+`android/app/src/main/AndroidManifest.xml`:
+
+- `READ_EXTERNAL_STORAGE` with `android:maxSdkVersion="32"` — only
+  requested on Android 12 and below. image_picker uses MediaStore on
+  those versions.
+- `WRITE_EXTERNAL_STORAGE` with `android:maxSdkVersion="28"` — only
+  needed on Android 9 and below. `gal` uses MediaStore on 10+.
+- `POST_NOTIFICATIONS` — Android 13+ runtime grant for notifications.
+- **Deliberately NO `READ_MEDIA_IMAGES`** — Google Play's Photos & Video
+  Permissions policy forbids it for one-shot image pickers.
+  `image_picker` on Android 13+ automatically uses the system **Photo
+  Picker** when this permission is absent, which is policy-compliant.
+- **Deliberately NO `CAMERA`** — image_picker uses the system camera
+  intent (`ACTION_IMAGE_CAPTURE`) which the OS handles. Declaring
+  `CAMERA` would force a runtime prompt the user doesn't expect.
+- `uses-feature android:hardware.camera android:required="false"` so
+  non-camera tablets aren't filtered out.
+- AdMob `APPLICATION_ID` meta-data (public, not a secret).
+- FCM defaults (`default_notification_icon`, `default_notification_color`,
+  `default_notification_channel_id`).
+
+## Firebase setup
+
+- Project: `suprabhat-321a4`.
+- `android/app/google-services.json` is **present and git-ignored** (our
+  conservative default — Firebase officially says it's safe to commit).
+- `com.google.gms.google-services` + `com.google.firebase.crashlytics`
+  gradle plugins declared in `android/settings.gradle.kts`, applied in
+  `android/app/build.gradle.kts`.
+- `Firebase.initializeApp()` works without a `firebase_options.dart` on
+  Android (reads `google-services.json` resources).
+- iOS not yet configured.
+
+## Localization
+
+Lightweight, no codegen. **Default language: Hindi.**
+
+- [lib/l10n/app_strings.dart](lib/l10n/app_strings.dart) — `kStrings`:
+  `key → {hi, gu, en}` translation table.
+- Adding a string: add to `kStrings` for all three languages, then use
+  `tr('key')` in the widget. Keep brand "Suprabhat" and emojis
+  untranslated.
+- Daily quote is language-aware: `QuoteService.todaysQuote(lang:)` filters
+  `quotes.json`.
 
 ## Text rendering note
 
-Canvas text blocks are given an explicit width (`canvasSize * 0.8`, clamped) in `_CanvasElementWidget._buildContent` so left/center/right alignment is visible even on a single line. Because of this, `_applyTemplate` pins template text to `TextAlign.left` to keep authored positions (xFraction = left edge). Editor panels (text/filter/frame) are wrapped in `SingleChildScrollView` to avoid bottom overflow at large text scales.
-
-## Running so secrets load
-
-`.vscode/launch.json` passes `--dart-define-from-file=secrets.json` for all launch modes, so the Pexels key/AdMob IDs load when running from the VS Code Run button (not just the scripts). Without the define, `ApiService.isConfigured` is false and online search shows the "add your key" message.
-
-## Pexels API Key
-
-`ApiConfig.pexelsApiKey` in [lib/utils/constants.dart](lib/utils/constants.dart) is now read from `String.fromEnvironment('PEXELS_API_KEY')` — **no key in source**. Provide it via `secrets.json` + `--dart-define-from-file` (see Commands / SECURITY.md). The previously hardcoded key should be treated as exposed and rotated. When the key is absent, `ApiService.isConfigured` is false and the online-search UI shows a "add your key" message instead of crashing.
+Canvas text blocks are given an explicit width (`canvasSize * 0.8`, clamped
+120–320) in `_CanvasElementWidget._buildContent` so left/center/right
+alignment is visible even on a single line. `_applyTemplate` pins template
+text to `TextAlign.left` to keep authored positions
+(`xFraction` = left edge). Editor panels (text/filter/frame) are wrapped
+in `SingleChildScrollView` to avoid bottom overflow at large text scales.
 
 ## Fonts
 
-`AppFonts.options` offers Poppins, NotoSans, RobotoSlab, Merriweather. Only **NotoSans** (Regular/Bold) is bundled via `pubspec.yaml` for offline Hindi/Gujarati/Unicode support; the others resolve through `google_fonts` (network/cache). UI chrome uses Poppins via `GoogleFonts.poppinsTextTheme()` in [lib/main.dart](lib/main.dart).
+All bundled in pubspec.yaml (no network needed):
 
-## Assets
-Declared in `pubspec.yaml`: `assets/backgrounds/` (bg1–bg5) and `assets/frames/` (frame1–frame5). Both `CanvasArea` and the pickers use `errorBuilder` fallbacks, so missing PNGs degrade gracefully rather than crash.
+- **NotoSans** (Regular + Bold) — multilingual fallback. Devanagari /
+  Gujarati / Unicode support offline.
+- **Poppins** (Regular + Bold) — UI chrome default.
+- **YatraOne** (Regular) — festive Devanagari display font (user-pickable
+  for greeting text).
+
+UI theme in `main.dart` sets `fontFamily: 'Poppins'` with
+`fontFamilyFallback: ['NotoSans']`. Canvas text uses the user-selected
+family with the same NotoSans fallback.
 
 ## Theme
-Primary `#FF7A00` (orange), Secondary `#FFD54F` (yellow), Background `#FFF8E1` (cream), text `#212121` — all in `AppColors`, wired into Material 3 `ThemeData` in [lib/main.dart](lib/main.dart). App is **portrait-locked**. Note the editor screen itself uses a dark (`grey[900]`) chrome, distinct from the cream app theme.
 
-## Dependencies of Note
-`google_fonts`, `image_picker`, `path_provider` + `share_plus`, `permission_handler`, `http` (Pexels), `flutter_colorpicker`.
+AppColors in [lib/utils/constants.dart](lib/utils/constants.dart):
+
+- Primary `#FF7A00` (orange)
+- Secondary `#FFD54F` (yellow)
+- Background `#FFF8E1` (cream)
+- Text `#212121`
+
+Wired into Material 3 `ThemeData` in `main.dart`. App is **portrait-locked**.
+Editor screen uses a dark (`grey[900]`) chrome, distinct from the cream
+app theme.
+
+## Assets
+
+Declared in `pubspec.yaml`:
+
+- `assets/app_logo.png` — logo used on splash + home header.
+- `assets/data/quotes.json` — bundled Hindi / Gujarati / English quotes.
+- `assets/fonts/` — NotoSans + Poppins + YatraOne TTFs.
+
+Backgrounds and frames are **not bundled** — they're fetched from Pexels
+and cached.
+
+## Dependencies of note
+
+Core: `firebase_core`, `firebase_crashlytics`, `firebase_analytics`,
+`firebase_remote_config`, `firebase_messaging`,
+`google_mobile_ads`, `in_app_update`, `in_app_review`,
+`flutter_local_notifications`, `timezone`, `shared_preferences`,
+`http` (Pexels + ZenQuotes), `gal` (save to gallery), `share_plus`,
+`url_launcher`, `package_info_plus`, `image_picker`, `permission_handler`,
+`flutter_colorpicker`.
+
+**Not used**: `google_fonts` — all fonts are bundled.
+
+## Known environment issue
+
+Project sits under **OneDrive**. OneDrive / Android Studio lock files in
+`build/` and cause random Gradle failures (`mode 644`, `zip entry`
+errors). Fix: close Android Studio before CLI builds, or move the project
+to a non-OneDrive path (e.g. `C:\dev\suprabhat_app`). On Mac, keep it in
+`~/Documents/GitHub/suprabhat_app` (or `~/GitHub/...` if iCloud is
+syncing Documents) — never inside iCloud or OneDrive.
+
+## Release status
+
+- v1.0.1+2 uploaded to Play Store, currently **in review**.
+- READ_MEDIA_IMAGES policy rejection resolved by removing the permission
+  (uses Photo Picker on Android 13+).
+- Privacy policy at `privacy-policy.html` in the repo root — host this
+  at a stable URL and link it from Play Console + AdMob.
