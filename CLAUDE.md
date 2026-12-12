@@ -1,7 +1,8 @@
 # CLAUDE.md
 
 This file guides Claude Code (claude.ai/code) in this repo. It reflects
-**v1.0.1+2** — the build currently in Play Store review.
+**v1.0.1+2** — the build currently in Play Store review. Development moved
+from Windows to the **Mac** on 2026-12-12 (see "Environment (Mac)" below).
 
 ## Project overview
 
@@ -23,10 +24,15 @@ flutter analyze                               # Static analysis (flutter_lints)
 dart format lib/                              # Format code
 
 # Debug / release with secrets injected. Prefer the scripts:
-./scripts/run-dev.ps1                         # debug run, secrets.json loaded
-./scripts/build-release.ps1                   # obfuscated release APK
-./scripts/build-release-aab.ps1               # obfuscated release AAB (Play upload)
+./scripts/run-dev.sh                          # debug run, secrets.json loaded
+./scripts/build-release.sh                    # obfuscated release APK
+./scripts/build-release-aab.sh                # obfuscated release AAB (Play upload)
+# Each .sh takes --dry-run (prints the flutter command, builds nothing).
 ```
+
+The `.ps1` siblings do the same on Windows; keep both in step if a
+script changes. VS Code's `.vscode/launch.json` already passes
+`--dart-define-from-file=secrets.json` (relative path, works on both).
 
 **Always pass `--dart-define-from-file=secrets.json`** (or use the scripts) —
 without it the Pexels key and real AdMob IDs are empty. Copy
@@ -399,8 +405,13 @@ runtime via Remote Config `pexels_api_key`.
 
 - `android/key.properties` (git-ignored) — holds `storeFile`,
   `storePassword`, `keyAlias`, `keyPassword`.
-- Keystore: `C:/Users/gupta/.android/suprabhat-upload.jks` (outside the
-  project). When it moves to the Mac, update `storeFile` to the Mac path.
+- Keystore: `~/suprabhat-upload.jks` on the Mac (outside the project,
+  `chmod 600`); `storeFile` in `key.properties` holds its absolute path.
+  The original on the Windows PC is the spare — losing every copy means
+  the app can never be updated on Play.
+- Upload-key SHA1 (check after any release build with
+  `keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab | grep -E "Owner|SHA1"`):
+  `F6:38:F6:F4:CF:CA:DA:60:3C:5D:C2:CE:62:A1:5B:77:CE:50:83:5F`.
 - `android/app/build.gradle.kts` reads `key.properties` if present and
   signs release with it; falls back to the debug keystore otherwise
   (so `flutter run --release` still works for dev).
@@ -422,7 +433,10 @@ metadata. `SourceFile` / `LineNumberTable` preserved for Crashlytics.
 Release scripts pass `--obfuscate --split-debug-info=symbols`. The
 `symbols/` folder is git-ignored but **keep it private** — you need it
 to de-obfuscate Crashlytics traces. Archive a copy per release before a
-new release build overwrites it.
+new release build overwrites it. The v1.0.1+2 symbols are archived
+read-only in `symbols_v1.0.1+2_backup/` (git-ignored via `app.*.symbols`).
+For a check-only build, send `--split-debug-info` to a scratch folder
+instead of `symbols/`.
 
 ## Permissions (Play Store policy-compliant)
 
@@ -530,14 +544,35 @@ Core: `firebase_core`, `firebase_crashlytics`, `firebase_analytics`,
 
 **Not used**: `google_fonts` — all fonts are bundled.
 
-## Known environment issue
+## Environment (Mac)
 
-Project sits under **OneDrive**. OneDrive / Android Studio lock files in
-`build/` and cause random Gradle failures (`mode 644`, `zip entry`
-errors). Fix: close Android Studio before CLI builds, or move the project
-to a non-OneDrive path (e.g. `C:\dev\suprabhat_app`). On Mac, keep it in
-`~/Documents/GitHub/suprabhat_app` (or `~/GitHub/...` if iCloud is
-syncing Documents) — never inside iCloud or OneDrive.
+The project lives at `~/Documents/GitHub/suprabhat_app`, outside any
+cloud sync (never put it inside iCloud or OneDrive — sync locks `build/`
+files and breaks Gradle). The Windows copy is behind: don't build or
+commit there any more.
+
+| Tool | Mac (branch `toolchain-upgrade`) | Last release v1.0.1+2 (Windows, `main`) |
+|---|---|---|
+| Flutter / Dart | 3.50.1 / 3.14.0 (FVM global default) | 3.41.7 / 3.11.5 |
+| JDK | Android Studio's bundled JBR 25 | — |
+| Gradle wrapper | 9.5.0 | 8.14 |
+| AGP / Kotlin | 9.3.1 / 2.4.20 | 8.11.1 / 2.2.20 |
+| Java target | 17 (`kotlin { compilerOptions }`) | 17 (`kotlinOptions`) |
+
+- **`toolchain-upgrade` is not merged into `main` yet.** `main` builds
+  only with Gradle 8.x (needs Java 17/21), so on this Mac build from
+  `toolchain-upgrade`. Merge only after a release build from it passes a
+  real-phone test via Play internal testing (ads, notifications,
+  share/save, gallery picker, Crashlytics).
+- Use the Mac's newest tools; upgrade the project to fit them, never
+  reinstall older versions.
+- Expected noise on Flutter 3.50: `analyze` shows ~26
+  `deprecated_member_use` infos (`package:flutter/material.dart` →
+  `material_ui`) — migration is a later task; a build warning that some
+  plugins still apply the separate Kotlin Gradle Plugin (fixes itself as
+  plugins update); and an "unobfuscated DWARF debugging information"
+  warning on release builds — compare AAB size with v1.0.1+2 before the
+  next release.
 
 ## Release status
 
