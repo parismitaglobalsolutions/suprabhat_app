@@ -11,9 +11,6 @@
       "Bash(git add *)",
       "Bash(grep -i \"secrets.json$\")",
       "Bash(git -c core.autocrlf=false commit -q -m ' *)"
-    ],
-    "additionalDirectories": [
-      "c:\\Users\\gupta\\.claude\\projects\\c--Users-gupta-OneDrive-Documents-suprabhat-app\\memory"
     ]
   }
 }
